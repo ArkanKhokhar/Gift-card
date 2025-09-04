@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To Someone Special</title>
+  <link rel="icon" href="pngwing.com (13).png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffe6f0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 60px;
+      color: #ff1493;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    p{
+        color: #ff1493;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      background-color: #ff69b4;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      margin-top: 50px;
+      box-shadow: 0 4px 15px rgba(255, 20, 147, 0.5);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 40px;
+      height: 60px;
+      background-color: #ff69b4;
+      border-radius: 50% 50% 45% 45%;
+      animation: float 6s linear infinite;
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background-color: #aaa;
+      transform: translateX(-50%);
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="message">💗 Happy Birthday Armina🎈</h1>
+
+  <p id="massage">Another year of your gentle light,<br>
+A soul so kind, a heart so bright.<br>
+You’re not just special — you’re everything right.<br>
+And if wishes could whisper hearts, mine would softly speak your name.
+Happy Birthday.</p>
+
+  <button onclick="startCelebration()">Click to Celebrate!</button>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<script>
+  function startCelebration() {
+    document.getElementById("message").style.opacity = 1;
+    document.getElementById("massage").style.opacity = 1;
+    launchBalloons();
+    startConfetti();
+  }
+
+  function launchBalloons() {
+    for (let i = 0; i < 20; i++) {
+      const balloon = document.createElement('div');
+      balloon.classList.add('balloon');
+      balloon.style.left = Math.random() * window.innerWidth + 'px';
+      balloon.style.backgroundColor = getRandomPinkShade();
+      document.body.appendChild(balloon);
+
+      setTimeout(() => {
+        balloon.remove();
+      }, 6000); // match animation duration
+    }
+  }
+
+  function getRandomPinkShade() {
+    const pinkShades = ['#ff69b4', '#ff1493', '#ffc0cb', '#ffb6c1', '#f06292'];
+    return pinkShades[Math.floor(Math.random() * pinkShades.length)];
+  }
+
+  // Confetti using canvas
+  let confettiCanvas = document.getElementById('confetti-canvas');
+  let ctx = confettiCanvas.getContext('2d');
+  let pieces = [];
+  let numberOfPieces = 150;
+
+  function resizeCanvas() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function createConfettiPieces() {
+    for (let i = 0; i < numberOfPieces; i++) {
+      pieces.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight - window.innerHeight,
+        size: Math.random() * 8 + 2,
+        speed: Math.random() * 3 + 2,
+        color: getRandomPinkShade(),
+        rotation: Math.random() * 360,
+        rotationSpeed: Math.random() * 10 - 5,
+      });
+    }
+  }
+
+  function updateConfetti() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    pieces.forEach(p => {
+      p.y += p.speed;
+      p.rotation += p.rotationSpeed;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    });
+  }
+
+  function startConfetti() {
+    pieces = [];
+    createConfettiPieces();
+    const interval = setInterval(() => {
+      updateConfetti();
+    }, 30);
+
+    // Stop after 5 seconds
+    setTimeout(() => {
+      clearInterval(interval);
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }, 5000);
+  }
+</script>
+
+</body>
+</html>
